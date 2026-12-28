@@ -19,18 +19,20 @@ namespace coco {
 ///   I2S
 class LedStrip_I2S : public BufferDevice {
 protected:
-    LedStrip_I2S(Loop_Queue &loop, gpio::Config sckPin, gpio::Config lrckPin, gpio::Config dataPin, int bitTime, int resetTime);
+    LedStrip_I2S(Loop_Queue &loop, gpio::Config sckPin, gpio::Config lrckPin, gpio::Config dataPin,
+        nvic::Priority interruptPriority, int bitTime, int resetTime);
 public:
     /// @brief Constructor
     /// @param loop event loop
     /// @param sckPin i2s sck pin needs to be an unused pin
     /// @param lrckPin i2s lrck pin needs to be an unused pin
     /// @param dataPin pin that transmits data to the LED strip
+    /// @param interruptPriority Interrupt priority
     /// @param bitTime bit time T where T0H is T/3 and T1H is 2T/3, e.g. T = 1125ns -> T0H = 375ns, T1H = 750ns
     /// @param resetTime reset time in us, e.g. 20μs
     LedStrip_I2S(Loop_Queue &loop, gpio::Config sckPin, gpio::Config lrckPin, gpio::Config dataPin,
-        Nanoseconds<> bitTime, Microseconds<> resetTime)
-        : LedStrip_I2S(loop, sckPin, lrckPin, dataPin, bitTime.value, resetTime.value) {}
+        nvic::Priority interruptPriority, Nanoseconds<> bitTime, Microseconds<> resetTime)
+        : LedStrip_I2S(loop, sckPin, lrckPin, dataPin, interruptPriority, bitTime.value, resetTime.value) {}
 
     ~LedStrip_I2S() override;
 

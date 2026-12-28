@@ -13,7 +13,7 @@ namespace {
 namespace coco {
 
 LedStrip_I2S::LedStrip_I2S(Loop_Queue &loop, gpio::Config sckPin, gpio::Config lrckPin, gpio::Config dataPin,
-    int bitTime, int resetTime)
+    nvic::Priority interruptPriority, int bitTime, int resetTime)
     : BufferDevice(State::READY)
     , loop_(loop)
 {
@@ -47,6 +47,7 @@ LedStrip_I2S::LedStrip_I2S(Loop_Queue &loop, gpio::Config sckPin, gpio::Config l
     //i2s->CONFIG.MCKFREQ = N(I2S_CONFIG_MCKFREQ_MCKFREQ, 32MDIV16);
 
     i2s->RXTXD.MAXCNT = LED_BUFFER_SIZE;
+    nvic::setPriority(I2S_IRQn, interruptPriority);
     i2s->INTENSET = N(I2S_INTENSET_TXPTRUPD, Set);// | N(I2S_INTENSET_STOPPED, Set);
     i2s->ENABLE = N(I2S_ENABLE_ENABLE, Enabled);
 

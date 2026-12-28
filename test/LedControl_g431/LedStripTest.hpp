@@ -1,14 +1,11 @@
 #pragma once
 
-#include "config.hpp"
 #include <coco/platform/LedStrip_UART_DMA.hpp>
 //#include <coco/platform/Loop_TIM2.hpp>
 #include <coco/platform/Loop_SysTick.hpp>
-#include <coco/platform/platform.hpp>
 #include <coco/platform/gpio.hpp>
 #include <coco/platform/vref.hpp>
-#include <coco/platform/opamp.hpp>
-#include <coco/platform/dac.hpp>
+#include <coco/board/config.hpp>
 #include <coco/debug.hpp>
 
 
@@ -28,6 +25,7 @@ struct Drivers {
         uart::USART1_INFO,
         gpio::PC4 | gpio::AF7 | gpio::Config::SPEED_HIGH, // USART1 TX (RS485_TX)
         dma::DMA1_CH1_INFO,
+        nvic::Priority::LOW,
         USART1_CLOCK,
         1125ns, // bit time T
         300us}; // reset time (WS2811 and WS2812B need >= 280us)

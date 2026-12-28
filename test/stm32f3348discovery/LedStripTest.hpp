@@ -18,6 +18,7 @@ struct Drivers {
         uart::USART1_INFO,
         gpio::PA9 | gpio::AF7 | gpio::Config::SPEED_HIGH, // USART1 TX (PA9)
         dma::DMA1_CH1_INFO,
+        nvic::Priority::LOW,
         USART1_CLOCK,
         1125ns, // bit time T
         75us}; // reset time

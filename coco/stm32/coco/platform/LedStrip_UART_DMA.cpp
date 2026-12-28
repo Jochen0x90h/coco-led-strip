@@ -12,7 +12,7 @@ namespace coco {
 // LedStrip_UART_DMA
 
 LedStrip_UART_DMA::LedStrip_UART_DMA(Loop_Queue &loop, const UartInfo &uartInfo, gpio::Config txPin,
-    const dma::Info<> &dmaInfo, uint32_t brr, int resetCount)
+    const dma::Info<> &dmaInfo, nvic::Priority interruptPriority, uint32_t brr, int resetCount)
     : BufferDevice(State::READY)
     , loop_(loop)
     , txPin_(txPin)
@@ -56,8 +56,8 @@ LedStrip_UART_DMA::LedStrip_UART_DMA(Loop_Queue &loop, const UartInfo &uartInfo,
     // clear interrupts
     uart.clear(uart::Status::ALL);
 
-    nvic::setPriority(uartInfo.irq, nvic::Priority::MEDIUM); // interrupt gets enabled in first call to start()
-    nvic::setPriority(dmaInfo.irq, nvic::Priority::MEDIUM);
+    nvic::setPriority(uartInfo.irq, interruptPriority); // interrupt gets enabled in first call to start()
+    nvic::setPriority(dmaInfo.irq, interruptPriority);
     nvic::enable(dmaInfo.irq);
 }
 
